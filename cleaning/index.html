@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free cleaning job price calculator (margin, not markup) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free calculator for house cleaners: price a cleaning job from your labor, supplies and travel costs so you really keep your target profit margin. Shows the markup mistake side by side.">
+<link rel="canonical" href="https://paperandledgerco.github.io/cleaning/">
+<meta property="og:title" content="Free cleaning job price calculator: margin, not markup">
+<meta property="og:description" content="Adding 40% to your costs does not leave you 40%. Price from your own costs and see the difference.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/cleaning/">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body>
+<header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#calc">Calculator</a><a href="#files">Templates</a></nav></header>
+<main>
+<h1>Price a cleaning job so you actually keep your margin</h1>
+<p class="lead">Adding 40% to your costs does not leave you 40% of the price. Enter your own numbers below: the calculator prices the job from cost and target margin, and shows what the "add a percentage" shortcut would cost you.</p>
+
+<section id="calc" class="card" aria-label="Cleaning job price calculator">
+<form id="f" class="grid" oninput="run()" onsubmit="return false">
+<label>Labor hours (all cleaners)<input id="hours" inputmode="decimal" value="6.35"></label>
+<label>Wage per hour ($)<input id="wage" inputmode="decimal" value="18"></label>
+<label>Payroll burden (% of wages)<input id="burden" inputmode="decimal" value="12"></label>
+<label>Supplies for the job ($)<input id="supplies" inputmode="decimal" value="15.875"></label>
+<label>Travel cost ($)<input id="travel" inputmode="decimal" value="11.20"></label>
+<label>Target profit margin (%)<input id="margin" inputmode="decimal" value="40"></label>
+<label>Round price up to ($, 0 = none)<input id="round" inputmode="decimal" value="0"></label>
+</form>
+<div id="err" class="warn" role="alert"></div>
+<div class="out" aria-live="polite">
+<span>Job cost</span><b id="cost"></b>
+<span>Price that keeps your margin</span><b class="big" id="price"></b>
+<span>Profit</span><b id="profit"></b>
+<span>Real margin</span><b id="real"></b>
+<span>Price per labor hour</span><b id="perhour"></b>
+</div>
+<p id="cmp" class="note"></p>
+<p class="note">Starting numbers are a fictional example, not market prices. Your result is only as good as the hours and costs you enter. Not tax or accounting advice.</p>
+</section>
+
+<h2>Markup vs margin in 20 seconds</h2>
+<p><b>Markup</b> adds a percentage of the cost: $155.09 + 40% = $217.13. Your profit is $62.04, which is only <b>28.6% of the price</b>.</p>
+<p><b>Margin</b> is profit as a share of the price. To keep 40%, divide the cost by (1 − 0.40): $155.09 ÷ 0.6 = $258.49, and about $103 of it is profit: 40% of the price.</p>
+<p class="note">Fictional example. The same numbers appear in our Short "+40% is not 40%".</p>
+
+<h2 id="files">Which file fits you?</h2>
+<div class="card"><table>
+<tr><th>File</th><th>Best for</th><th>Price</th></tr>
+<tr><td><b>Free Cleaning Job Price Calculator</b> (Excel)</td><td>Quick price from rooms, minutes per room and your target hourly rate</td><td>Free</td></tr>
+<tr><td><b>Cleaning Business Spreadsheet</b> (Excel)</td><td>One file for pricing by room, clients, jobs, unpaid invoices, expenses, mileage and a profit dashboard</td><td>$9.99</td></tr>
+<tr><td><b>Quote Builder + Recurring Client Schedule</b> (Excel)</td><td>Quotes from your wage, supplies, mileage and <b>target margin</b> (the method above), plus up to 50 recurring clients with OVERDUE / due-soon status</td><td>$12.99</td></tr>
+</table>
+<p><a class="btn free" href="https://paperandledgerco.gumroad.com/l/free-cleaning-price-calculator?utm_source=site&amp;utm_medium=site_cleaning&amp;utm_campaign=margin_calc&amp;utm_content=free">Get the free calculator</a>
+<a class="btn" href="https://paperandledgerco.gumroad.com/l/cleaning-business-spreadsheet?utm_source=site&amp;utm_medium=site_cleaning&amp;utm_campaign=margin_calc&amp;utm_content=spreadsheet">Spreadsheet $9.99</a>
+<a class="btn alt" href="https://paperandledgerco.gumroad.com/l/cleaning-business-quote-calculator?utm_source=site&amp;utm_medium=site_cleaning&amp;utm_campaign=margin_calc&amp;utm_content=quote_builder">Quote Builder $12.99</a></p>
+<p class="note">Excel workbooks (.xlsx), no macros, each with a blank and a filled example file. Built with AI-assisted code; formulas recalculated and checked by automated tests. Not tested in Google Sheets yet.</p></div>
+</main>
+<footer><a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+<script type="module">
+import {quote} from '../assets/margin.js';
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => '$' + v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+window.run = () => {
+  const q = quote({hours: $('hours').value, wage: $('wage').value, burdenPct: $('burden').value, supplies: $('supplies').value, travel: $('travel').value, marginPct: $('margin').value, roundTo: $('round').value});
+  $('err').textContent = q.error || '';
+  const ids = ['cost', 'price', 'profit', 'real', 'perhour'];
+  if (q.error) {ids.forEach((i) => $(i).textContent = '–'); $('cmp').textContent = ''; return;}
+  $('cost').textContent = fmt(q.cost); $('price').textContent = fmt(q.price); $('profit').textContent = fmt(q.profit);
+  $('real').textContent = (q.realMargin * 100).toFixed(1) + '%'; $('perhour').textContent = fmt(q.perHour);
+  $('cmp').innerHTML = q.gap > 0.004 ? 'If you added ' + $('margin').value + '% to cost instead, you would charge <b>' + fmt(q.markupPrice) + '</b> and keep only <b class="warn">' + (q.markupMargin * 100).toFixed(1) + '%</b>: ' + fmt(q.gap) + ' less on this job.' : '';
+};
+run();
+</script>
+</body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paperandledgerco.github.io/sitemap.xml
