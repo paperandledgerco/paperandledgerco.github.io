@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booth rent vs commission calculator for stylists (free) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free calculator for hairstylists and beauty pros: compare what you keep on commission with what you keep renting a booth, and find your break-even weekly service sales.">
+<link rel="canonical" href="https://paperandledgerco.github.io/booth/">
+<meta property="og:title" content="Booth rent vs commission: which pays you more?">
+<meta property="og:description" content="Enter your weekly services, commission split, booth rent and costs. See both take-homes and your break-even.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/booth/">
+<link rel="stylesheet" href="../assets/site.css"><style>.out{grid-template-columns:minmax(0,1fr) auto}.out span{min-width:9em}</style></head>
+<body>
+<header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#calc">Calculator</a><a href="#files">Tracker</a></nav></header>
+<main>
+<h1>Booth rent vs commission: which one pays you more?</h1>
+<p class="lead">Renting a booth means you keep your service money but pay rent and your own costs. Commission means the salon pays you a share. Enter your own weekly numbers to see both take-homes and the weekly sales where they are equal.</p>
+
+<section id="calc" class="card" aria-label="Booth rent vs commission calculator">
+<form id="f" class="grid" oninput="run()" onsubmit="return false">
+<label>Service sales per week ($)<input id="services" inputmode="decimal" value="1500"></label>
+<label>Your commission split (%)<input id="comm" inputmode="decimal" value="45"></label>
+<label>Product/backbar charge on commission (%)<input id="sc" inputmode="decimal" value="0"></label>
+<label>Booth rent per week ($)<input id="rent" inputmode="decimal" value="250"></label>
+<label>Your own costs per week as a renter ($)<input id="costs" inputmode="decimal" value="90"></label>
+</form>
+<div id="err" class="warn" role="alert"></div>
+<div class="out" aria-live="polite">
+<span>You keep on commission</span><b id="cp"></b>
+<span>You keep renting a booth</span><b id="bk"></b>
+<span id="dl">Difference</span><b class="big" id="diff"></b>
+<span>Break-even weekly service sales</span><b id="be"></b>
+<span>Rent as a share of your service sales</span><b id="rp"></b>
+</div>
+<p id="verdict" class="note"></p>
+<p class="note">Before tax, per week. Tips are left out because you keep them either way. "Own costs" means what a renter pays that a commission stylist usually does not (for example supplies, booking app, insurance, card fees); use your real figures. Starting numbers are a fictional example, not market rates. As a renter you are usually self-employed and pay your own taxes: this is not tax or legal advice.</p>
+</section>
+
+<h2>The break-even in one line</h2>
+<p>Booth renting pays more once your weekly service sales are above <b>(rent + your own costs) ÷ (1 − your commission share)</b>. In the example: ($250 + $90) ÷ (1 − 0.45) = <b>$618.18</b> a week. Below that, commission pays more; above it, renting does.</p>
+<p class="note">Fictional example. Check the result with your own numbers above.</p>
+
+<h2 id="files">Already renting? Track it properly</h2>
+<div class="card">
+<p><b>Booth Renter Income, Tips, Rent &amp; Tax Set-Aside Tracker</b> (Excel, $11.99): daily income rows for services, tips and retail; 11 expense categories; monthly profit; rent as a share of your income; and a tax set-aside at a rate you choose, compared with the payments you log.</p>
+<p><a class="btn" href="https://paperandledgerco.gumroad.com/l/booth-renter-income-tax-tracker?utm_source=site&amp;utm_medium=site_booth&amp;utm_campaign=booth_calc&amp;utm_content=tracker">See the tracker $11.99</a></p>
+<p class="note">Excel workbook (.xlsx), no macros, with a blank and a filled example file. Built with AI-assisted code; formulas recalculated and checked by automated tests in LibreOffice. Not yet tested in Microsoft Excel desktop, Google Sheets or Numbers. It does not calculate tax; the set-aside rate is yours to choose.</p></div>
+</main>
+<footer><a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+<script type="module">
+import {compare} from '../assets/booth.js';
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+window.run = () => {
+  const r = compare({services: $('services').value, commissionPct: $('comm').value, rent: $('rent').value, costs: $('costs').value, salonCostsPct: $('sc').value});
+  $('err').textContent = r.error || '';
+  const ids = ['cp', 'bk', 'diff', 'be', 'rp'];
+  if (r.error) {ids.forEach((i) => $(i).textContent = '–'); $('verdict').textContent = ''; return;}
+  $('cp').textContent = fmt(r.commissionPay); $('bk').textContent = fmt(r.boothKeep);
+  $('diff').textContent = fmt(Math.abs(r.diff));
+  $('dl').textContent = r.better === 'booth' ? 'Renting pays more by' : r.better === 'commission' ? 'Commission pays more by' : 'Difference';
+  $('be').textContent = Number.isFinite(r.breakEven) ? fmt(r.breakEven) : 'never';
+  $('rp').textContent = r.rentPct === null ? '–' : (r.rentPct * 100).toFixed(1) + '%';
+  $('verdict').textContent = r.better === 'same' ? 'Both options pay the same at these numbers.' :
+    'At these numbers ' + (r.better === 'booth' ? 'renting a booth' : 'commission') + ' leaves you ' + fmt(Math.abs(r.diff)) + ' more per week (about ' + fmt(Math.abs(r.diff) * 52) + ' a year, before tax).';
+};
+run();
+</script>
+</body></html>
