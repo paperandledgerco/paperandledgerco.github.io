@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent due vs collected calculator for small landlords (free) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free rent collection calculator for landlords with a few units: rent due vs collected year to date, who is behind, vacancy loss, collection rate and economic occupancy.">
+<link rel="canonical" href="https://paperandledgerco.github.io/landlord/">
+<meta property="og:title" content="Rent due vs collected: is every unit paid up?">
+<meta property="og:description" content="Enter each unit's rent, move-in month and what you have collected. See who is behind, your vacancy loss and your collection rate.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/landlord/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.unit{display:grid;grid-template-columns:1.3fr 1fr .8fr .8fr 1fr;gap:8px;align-items:end;margin-bottom:10px}
+.unit select{width:100%;font:600 18px/1.2 system-ui;padding:10px 6px;border:2px solid #b9c2cf;border-radius:10px;background:#FFF8DD;color:var(--ink)}
+.top{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.top label{max-width:240px}
+.top select{font:600 18px/1.2 system-ui;padding:10px 6px;border:2px solid #b9c2cf;border-radius:10px;background:#FFF8DD}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.short{color:var(--red);font-weight:800}.ok{color:var(--green);font-weight:800}
+.out{grid-template-columns:minmax(0,1fr) auto}.out span{min-width:9em}
+.tw{overflow-x:auto}
+@media(max-width:560px){.unit{grid-template-columns:1fr 1fr;padding:10px;border:2px dashed #cfd6df;border-radius:12px}.unit .nm{grid-column:1/-1}
+.unit select{font-size:16px;padding:8px 4px}table{font-size:13px}th,td{padding:7px 3px}.m{display:none}}
+</style></head>
+<body>
+<header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#calc">Calculator</a><a href="#files">Workbook</a></nav></header>
+<main>
+<h1>Rent due vs collected: is every unit paid up?</h1>
+<p class="lead">With a few rentals it is easy to lose track of a short month. Enter each unit's monthly rent, when the tenant moved in (and out, if they left) and what you have collected this year. You get rent due, who is behind and by how much, and what empty months cost you.</p>
+
+<section id="calc" class="card" aria-label="Rent due vs collected calculator">
+<form id="f" oninput="run()" onchange="run()" onsubmit="return false">
+<div class="top"><label>Count rent due up to and including<select id="asof"></select></label></div>
+<div id="units"></div>
+</form>
+<div id="err" class="warn" role="alert"></div>
+<div class="tw"><table aria-live="polite"><thead><tr><th>Unit</th><th class="n m">Months due</th><th class="n">Due</th><th class="n">Collected</th><th class="n">Balance (− short)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="out">
+<span>Rent due so far</span><b id="due"></b>
+<span>Rent collected</span><b id="got"></b>
+<span id="sl">Owed by tenants who are behind</span><b class="big" id="short"></b>
+<span>Collection rate (collected ÷ due)</span><b id="cr"></b>
+<span>Lost to empty months (vacancy)</span><b id="vac"></b>
+<span>Economic occupancy (collected ÷ full-occupancy rent)</span><b id="eo"></b>
+</div>
+<p id="verdict" class="note"></p>
+<p class="note">A full month of rent counts as due for every month a unit is occupied at any time; part months are not prorated. "Collected" is rent only: leave out deposits, and add late fees only if you want them counted against rent. A tenant who has paid ahead shows a positive balance and does not offset anyone else's short rent. Starting numbers are a fictional example. Nothing you type leaves this page.</p>
+</section>
+
+<h2>Three numbers worth watching</h2>
+<p><b>Collection rate</b> is rent collected ÷ rent due from tenants who were actually there. Under 100% means someone is behind. <b>Vacancy loss</b> is the rent you would have had in the months a unit was empty. <b>Economic occupancy</b> combines both: rent collected ÷ the rent if every unit had been let and paid every month. In the example, $16,350 ÷ $19,500 = <b>83.8%</b>, so about one dollar in six of possible rent did not arrive.</p>
+<p class="note">Fictional example. Check the result with your own numbers above.</p>
+
+<h2 id="files">Track every payment, repair and expense in one file</h2>
+<div class="card">
+<p><b>Landlord Rent Ledger &amp; Schedule E Workbook</b> (Excel, $14.99): up to 10 units; a rent ledger (rent, late fees, deposits); an expense log; a maintenance log that flags overdue repairs; a month-by-month rent due vs collected grid that turns short months red; and a year-end income and expense summary per property to use as a Schedule E worksheet.</p>
+<p><a class="btn" href="https://paperandledgerco.gumroad.com/l/landlord-rent-ledger-spreadsheet?utm_source=site&amp;utm_medium=site_landlord&amp;utm_campaign=rent_calc&amp;utm_content=workbook">See the workbook $14.99</a></p>
+<p class="note">Excel workbook (.xlsx), no macros, with a blank and a filled example file. Built with AI-assisted code; formulas recalculated and checked by automated tests in LibreOffice. Not yet tested in Google Sheets or Numbers. It does not collect rent, send reminders, calculate depreciation or file anything. Not tax, accounting or legal advice.</p></div>
+</main>
+<footer><a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+<script type="module">
+import {rentRoll} from '../assets/rent.js';
+const $ = (id) => document.getElementById(id);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const opts = (sel, blank) => (blank ? `<option value="">${blank}</option>` : '') + MON.map((m, i) => `<option value="${i + 1}"${i + 1 === sel ? ' selected' : ''}>${m}</option>`).join('');
+const START = [['Unit A', 1200, 1, '', 7200], ['Unit B', 950, 1, '', 4750], ['Unit C', 1100, 3, '', 4400], ['', '', 1, '', '']];
+$('asof').innerHTML = opts(6);
+$('units').innerHTML = START.map(([nm, rent, from, to, got], i) => `<div class="unit">
+<label class="nm">Unit ${i + 1} name<input data-k="name" value="${nm}" placeholder="Unit ${i + 1}"></label>
+<label>Monthly rent ($)<input data-k="rent" inputmode="decimal" value="${rent}"></label>
+<label>Moved in<select data-k="from">${opts(from)}</select></label>
+<label>Moved out<select data-k="to">${opts(to, 'still there')}</select></label>
+<label>Collected this year ($)<input data-k="collected" inputmode="decimal" value="${got}"></label></div>`).join('');
+const fmt = (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (v) => v === null ? '–' : (v * 100).toFixed(1) + '%';
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+window.run = () => {
+  const units = [...document.querySelectorAll('.unit')].map((u) => Object.fromEntries([...u.querySelectorAll('[data-k]')].map((e) => [e.dataset.k, e.value])));
+  const r = rentRoll({asOf: Number($('asof').value), units});
+  $('err').textContent = r.error || '';
+  const ids = ['due', 'got', 'short', 'cr', 'vac', 'eo'];
+  if (r.error) {ids.forEach((i) => $(i).textContent = '–'); $('rows').innerHTML = ''; $('verdict').textContent = ''; return;}
+  const t = r.totals, M = MON[Number($('asof').value) - 1];
+  $('rows').innerHTML = r.rows.map((x) => `<tr><td>${esc(x.name)}</td><td class="n m">${x.months}</td><td class="n">${fmt(x.due)}</td><td class="n">${fmt(x.collected)}</td><td class="n ${x.balance < -0.005 ? 'short' : 'ok'}">${Math.abs(x.balance) < 0.005 ? 'paid up' : (x.balance < 0 ? '−' : '+') + fmt(Math.abs(x.balance))}</td></tr>`).join('');
+  $('due').textContent = fmt(t.due); $('got').textContent = fmt(t.collected); $('short').textContent = fmt(t.short);
+  $('cr').textContent = pct(t.collectionRate); $('vac').textContent = fmt(t.vacancyLoss); $('eo').textContent = pct(t.economicOccupancy);
+  $('short').style.color = t.short > 0.005 ? 'var(--red)' : 'var(--green)';
+  $('verdict').textContent = (r.behind.length ? `Through ${M}: ${r.behind.join(', ')} ${r.behind.length === 1 ? 'is' : 'are'} behind by ${fmt(t.short)} in total.` : `Through ${M}: every occupied unit is paid up.`) +
+    (t.vacancyLoss > 0.005 ? ` Empty months cost ${fmt(t.vacancyLoss)} of rent.` : '');
+};
+run();
+</script>
+</body></html>
