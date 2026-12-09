@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free handwriting practice sheets for adults: print or cursive maker | Paper &amp; Ledger Co</title>
+<meta name="description" content="Make a free printable handwriting practice sheet for adults: type letters or words, choose print or cursive and a line size, then print. Practise in letter families like c a d g o q.">
+<link rel="canonical" href="https://paperandledgerco.github.io/handwriting/">
+<meta property="og:title" content="Free handwriting practice sheet maker (print or cursive)">
+<meta property="og:description" content="Type your letters or words, pick print or cursive, print it. Practise in letter families.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/handwriting/">
+<link rel="preload" href="../assets/fonts/playwrite-us-modern.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+@font-face{font-family:"Andika";src:url(../assets/fonts/andika-regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Playwrite US Modern";src:url(../assets/fonts/playwrite-us-modern.woff2) format("woff2");font-display:swap}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.fam button,.seg2 label{font:700 16px/1 system-ui;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.fam button[aria-pressed=true]{background:var(--hl)}
+.seg2{display:flex;gap:8px;flex-wrap:wrap}.seg2 input{width:auto;margin-right:6px}
+select{width:100%;font:600 18px/1.2 system-ui;padding:9px 10px;border:2px solid #b9c2cf;border-radius:10px;background:#FFF8DD;color:var(--ink)}
+#sheet{background:#fff;border:1px solid #cfd6df;border-radius:6px;padding:8px;margin-top:12px}
+#sheet svg{display:block;width:100%;height:auto}
+.tip{font-size:15px;color:var(--ink2);margin:4px 0 0}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff}
+  header,footer,main>*:not(#tool),#tool>*:not(#sheet){display:none!important}
+  #tool{border:0;box-shadow:none;padding:0;margin:0}
+  #sheet{border:0;padding:0;margin:0}
+  #sheet svg{width:180mm}
+}
+</style></head>
+<body>
+<header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#tool">Maker</a><a href="#more">Workbook</a></nav></header>
+<main>
+<h1>Free handwriting practice sheets for adults</h1>
+<p class="lead">Type the letters or words you want to practise, choose print or cursive and a line size, then print. The first line is your model, the grey lines are for tracing, and the rest are yours.</p>
+
+<section id="tool" class="card" aria-label="Handwriting practice sheet maker">
+<label for="txt">Letters or words (up to 40 characters)</label>
+<input id="txt" maxlength="40" autocomplete="off" value="c a d g o q">
+<p class="tip">Or start with a letter family (letters that share a stroke):</p>
+<div class="fam" id="fams"></div>
+<div class="grid">
+<div><label>Style</label><div class="seg2">
+<label><input type="radio" name="style" value="print" checked>Print</label>
+<label><input type="radio" name="style" value="cursive">Cursive</label></div></div>
+<label>Line size<select id="size"><option value="large">Large</option><option value="medium">Medium</option><option value="small">Small</option></select></label>
+<label>Grey lines to trace<select id="trace"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+<div><label>&nbsp;</label><button class="btn" id="print" type="button" style="border:0;cursor:pointer;margin:0">Print this sheet</button></div>
+</div>
+<p class="tip" id="famnote"></p>
+<div id="sheet" aria-label="Preview of your practice sheet"></div>
+<p class="note">Print at 100% (actual size), not "fit to page". Works on US Letter and A4.</p>
+</section>
+
+<h2>How to practise (10 minutes is enough)</h2>
+<p><b>Work in letter families.</b> c, a, d, g, o and q all begin with the same counter-clockwise curve, so fixing that one movement tidies six letters at once.</p>
+<p><b>Trace, then write.</b> Trace the grey letters slowly, then write the same letters on the empty lines without looking at the model. Compare and circle your best one.</p>
+<p><b>Short and often.</b> A few minutes most days is easier to keep up than one long session a week.</p>
+
+<h2 id="more">Want every letter, done for you?</h2>
+<div class="card"><table>
+<tr><th>File</th><th>What you get</th><th>Price</th></tr>
+<tr><td><b>Free Handwriting Sampler</b> (PDF)</td><td>5 pages from the workbook: print letters and words, cursive letters and words, a blank lined page</td><td>Free</td></tr>
+<tr><td><b>Adult Handwriting Practice Workbook</b> (PDF)</td><td>51 pages (A4) / 52 (US Letter): print grouped by similar strokes, capitals, numbers, words, sentences; cursive with joins; three line sizes; a 30-day tracker</td><td>$5.99</td></tr>
+</table>
+<p><a class="btn free" href="https://paperandledgerco.gumroad.com/l/free-handwriting-sampler?utm_source=site&amp;utm_medium=site_handwriting&amp;utm_campaign=sheet_maker&amp;utm_content=sampler">Get the free sampler</a>
+<a class="btn alt" href="https://paperandledgerco.gumroad.com/l/neat-handwriting-workbook?utm_source=site&amp;utm_medium=site_handwriting&amp;utm_campaign=sheet_maker&amp;utm_content=workbook">Workbook $5.99</a></p>
+<p class="note">Letterforms: Andika (SIL International) and Playwrite US Modern (The Playwrite Project Authors), both under the <a href="../assets/fonts/OFL.txt">SIL Open Font License</a>. This page and the workbook are built with AI-assisted code. Not a medical or therapy programme.</p></div>
+</main>
+<footer><a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+<script type="module">
+import {plan, fill, FAMILIES, PAGE} from '../assets/hw.js';
+const $ = (id) => document.getElementById(id);
+const FONT = {print: 'Andika', cursive: '"Playwrite US Modern"'};
+const ctx = document.createElement('canvas').getContext('2d');
+const ratio = {};   // x-height / font-size, measured from the loaded font
+function xRatio(style) {
+  if (ratio[style]) return ratio[style];
+  ctx.font = `100px ${FONT[style]}`;
+  const r = ctx.measureText('x').actualBoundingBoxAscent / 100;
+  const v = r > 0.2 && r < 0.9 ? r : 0.5;
+  if (document.fonts.check(`20px ${FONT[style]}`)) ratio[style] = v;   // cache only once the real font is loaded
+  return v;
+}
+let fam = FAMILIES[0].id;
+FAMILIES.forEach((f) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = f.label; b.dataset.id = f.id;
+  b.onclick = () => { $('txt').value = f.text; fam = f.id; draw(); };
+  $('fams').append(b);
+});
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function draw() {
+  const style = document.querySelector('input[name=style]:checked').value;
+  const p = plan({text: $('txt').value, size: $('size').value, trace: $('trace').value});
+  if (p.error) return;
+  const f = FAMILIES.find((x) => x.text === p.text); fam = f ? f.id : '';
+  document.querySelectorAll('#fams button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === fam));
+  $('famnote').textContent = f ? f.note : '';
+  ctx.font = `100px ${FONT[style]}`;
+  const asc = Math.max(...'hlbdkfHT'.split('').map((c) => ctx.measureText(c).actualBoundingBoxAscent)) / 100;
+  const g = p.g, W = PAGE.width, pad = 2;
+  const fs = Math.min(g / xRatio(style), asc > 0.3 ? (1.96 * g) / asc : Infinity);   // x-height on the midline, ascenders inside the top line
+  ctx.font = `${fs}px ${FONT[style]}`;   // 1 unit = 1 mm
+  const measure = (s) => ctx.measureText(s).width;
+  let y = 0, out = '';
+  for (const r of p.rows) {
+    const top = y + 0.4, mid = top + g, base = mid + g, desc = base + 0.8 * g;
+    out += `<line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="#9aa6b6" stroke-width="0.25"/>`
+      + `<line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#9aa6b6" stroke-width="0.25" stroke-dasharray="1.6 1.2"/>`
+      + `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#16233A" stroke-width="0.35"/>`
+      + `<line x1="0" x2="${W}" y1="${desc}" y2="${desc}" stroke="#c9d0da" stroke-width="0.2" stroke-dasharray="0.6 1"/>`;
+    let txt = fill(r.text, W - 2 * pad, measure);
+    if (r.kind === 'blank') txt = txt.split('   ')[0];   // blank rows: one faint starter, never repeated
+    const color = r.kind === 'model' ? '#16233A' : r.kind === 'trace' ? '#b8c0cc' : '#d5dbe3';
+    out += `<text x="${pad}" y="${base}" font-size="${fs.toFixed(3)}" fill="${color}" style="font-family:${FONT[style].replace(/"/g, "'")}" class="row-${r.kind}">${esc(txt)}</text>`;
+    y += p.rowHeight;
+  }
+  $('sheet').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y.toFixed(2)}" width="${W}mm" height="${y.toFixed(2)}mm" role="img" aria-label="Practice sheet: ${esc(p.text)}">${out}</svg>`;
+}
+['txt', 'size', 'trace'].forEach((id) => $(id).addEventListener('input', draw));
+document.querySelectorAll('input[name=style]').forEach((e) => e.addEventListener('change', draw));
+$('print').onclick = () => window.print();
+Promise.all([document.fonts.load('40px Andika'), document.fonts.load('40px "Playwrite US Modern"')]).finally(draw);
+draw();
+</script>
+</body></html>
