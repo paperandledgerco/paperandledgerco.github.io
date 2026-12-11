@@ -8,7 +8,9 @@ export function quote({hours, wage, burdenPct = 0, supplies = 0, travel = 0, mar
   const labor = h * w * (1 + b);
   const cost = labor + s + tr;
   let price = cost / (1 - m);
-  if (r > 0) price = Math.ceil(price / r - 1e-9) * r;
+  // Rounding convention (2026-12-10, same as the Quote Builder's 'rounded UP'): the price is always rounded UP,
+  // to the user's step or else to the cent, so the kept margin never falls below the target (155.09 / 0.6 = 258.4833 -> $258.49).
+  price = r > 0 ? Math.ceil(price / r - 1e-9) * r : Math.ceil(price * 100 - 1e-6) / 100;
   const markupPrice = cost * (1 + m);               // the common shortcut: add the margin % to cost
   const markupMargin = markupPrice > 0 ? (markupPrice - cost) / markupPrice : 0;
   return {labor, cost, price, profit: price - cost, realMargin: price > 0 ? (price - cost) / price : 0,
