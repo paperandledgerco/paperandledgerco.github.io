@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tax set-aside calculator for booth renters (free) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free calculator for booth renters and self-employed stylists: apply your own set-aside rate to your profit, subtract what you have already put away, and see how much is still exposed this quarter.">
+<link rel="canonical" href="https://paperandledgerco.github.io/booth/tax-set-aside/">
+<meta property="og:title" content="How much of your booth income is not yours to spend?">
+<meta property="og:description" content="Profit × your set-aside rate − what you already put away = what is still exposed. Free, runs in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/booth/tax-set-aside/">
+<link rel="stylesheet" href="../../assets/site.css"><style>.out{grid-template-columns:minmax(0,1fr) auto}.out span{min-width:9em}</style>
+<meta property="og:site_name" content="Paper &amp; Ledger Co"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Tax set-aside calculator for booth renters","description":"Apply your own set-aside rate to your profit, subtract what you have already put away, and see how much is still exposed.","url":"https://paperandledgerco.github.io/booth/tax-set-aside/","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://paperandledgerco.github.io/#org"}},{"@type":"Organization","@id":"https://paperandledgerco.github.io/#org","name":"Paper & Ledger Co","url":"https://paperandledgerco.github.io/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paperandledgerco.github.io/"},{"@type":"ListItem","position":2,"name":"Booth rent vs commission calculator","item":"https://paperandledgerco.github.io/booth/"},{"@type":"ListItem","position":3,"name":"Tax set-aside calculator","item":"https://paperandledgerco.github.io/booth/tax-set-aside/"}]}]}
+</script></head>
+<body>
+<header><a class="brand" href="../../">Paper &amp; Ledger Co</a><nav><a href="#calc">Calculator</a><a href="#files">Tracker</a></nav></header>
+<main>
+<h1>How much of your booth income is not yours to spend?</h1>
+<p class="lead">When you rent a booth, nobody holds tax back from your pay. Many renters set aside a fixed share of their profit as they go. Enter your numbers to see your set-aside target and how much is still exposed.</p>
+
+<section id="calc" class="card" aria-label="Tax set-aside calculator">
+<form id="f" class="grid" oninput="run()" onsubmit="return false">
+<label>Income this period: services, tips, retail ($)<input id="income" inputmode="decimal" value="27853.60"></label>
+<label>Business expenses this period, incl. booth rent ($)<input id="expenses" inputmode="decimal" value="0"></label>
+<label>Your set-aside rate (%)<input id="rate" inputmode="decimal" value="25"></label>
+<label>Already set aside or paid for this period ($)<input id="paid" inputmode="decimal" value="3800"></label>
+<label>Weeks left to catch up (optional)<input id="weeks" inputmode="decimal" value="0"></label>
+</form>
+<div id="err" class="warn" role="alert"></div>
+<div class="out" aria-live="polite">
+<span>Profit</span><b id="pr"></b>
+<span>Set-aside target</span><b id="tg"></b>
+<span id="sl">Still to set aside</span><b class="big" id="st"></b>
+<span>Covered so far</span><b id="cv"></b>
+<span>Per week to catch up</span><b id="pw"></b>
+</div>
+<p class="note">Starting numbers are the fictional example from our Short: $27,853.60 of profit at a 25% rate is $6,963.40; with $3,800 already put away, $3,163.40 is still exposed. The rate is yours to choose: this tool does not calculate the tax you owe and is not tax advice. A tax professional can help you pick a rate.</p>
+</section>
+
+<h2>The rule in one line</h2>
+<p><b>Still to set aside = profit × your rate − what you already put away.</b> Profit is your income minus business expenses (booth rent, supplies, booking apps and so on), not your takings.</p>
+<p>Self-employed people generally pay tax during the year through quarterly estimated payments. See the IRS page on <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">estimated taxes</a> and Form 1040-ES for the due dates and how to work out the amount.</p>
+
+<h2>Comparing booth rent with commission?</h2>
+<p>Use the <a href="../">booth rent vs commission calculator</a> to see which one leaves you more each week.</p>
+
+<h2 id="files">Track it every week instead of once a quarter</h2>
+<div class="card">
+<p><b>Booth Renter Income, Tips, Rent &amp; Tax Set-Aside Tracker</b> (Excel, $11.99): daily income rows for services, tips and retail; 11 expense categories; monthly profit; and a tax set-aside at the rate you choose, compared with the payments you log, so the gap is always visible.</p>
+<p><a class="btn" href="https://paperandledgerco.gumroad.com/l/booth-renter-income-tax-tracker?utm_source=site&amp;utm_medium=site_booth&amp;utm_campaign=setaside_calc&amp;utm_content=tracker">See the tracker $11.99</a></p>
+<p class="note">Excel workbook (.xlsx), no macros, with a blank and a filled example file. Built with AI-assisted code; formulas recalculated and checked by automated tests in LibreOffice. Not yet tested in Microsoft Excel desktop, Google Sheets or Numbers. It does not calculate tax; the set-aside rate is yours to choose.</p></div>
+</main>
+<footer><a href="../../">Home</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a></footer>
+<script type="module">
+import {setAside} from '../../assets/setaside.js';
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+window.run = () => {
+  const r = setAside({income: $('income').value, expenses: $('expenses').value, ratePct: $('rate').value, setAsideSoFar: $('paid').value, weeksLeft: $('weeks').value});
+  $('err').textContent = r.error || '';
+  const ids = ['pr', 'tg', 'st', 'cv', 'pw'];
+  if (r.error) {ids.forEach((i) => $(i).textContent = '–'); return;}
+  $('pr').textContent = fmt(r.profit); $('tg').textContent = fmt(r.target);
+  $('sl').textContent = r.ahead > 0 ? 'Ahead of your target by' : 'Still to set aside';
+  $('st').textContent = fmt(r.ahead > 0 ? r.ahead : r.still);
+  $('st').style.color = r.still > 0 ? 'var(--red)' : 'var(--green)';  // red = still exposed, green = covered
+  $('cv').textContent = (r.covered * 100).toFixed(0) + '%';
+  $('pw').textContent = r.perWeek === null ? '–' : fmt(r.perWeek);
+};
+run();
+</script>
+<script type="module" src="../../assets/utm.js"></script>
+</body></html>
