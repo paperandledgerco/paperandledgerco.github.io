@@ -26,3 +26,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink2)
 .seg .card{margin:0;height:100%}.seg h3{margin:0 0 4px;font:800 20px/1.2 Georgia,serif}
 footer{margin-top:48px;padding-bottom:40px;font-size:14px;color:var(--ink2)}
 @media(max-width:560px){.seg{grid-template-columns:1fr}.grid{gap:10px}input{font-size:18px;padding:8px 10px}label{font-size:13px}}
+/* 2026-12-12 mobile overflow fix: nav wraps, grid items may shrink */
+header{flex-wrap:wrap;gap:6px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{margin-left:0}
+.seg>a{min-width:0}.seg h3{overflow-wrap:anywhere}
+@media(max-width:560px){.seg{grid-template-columns:minmax(0,1fr)}}
