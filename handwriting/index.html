@@ -27,7 +27,11 @@ select{width:100%;font:600 18px/1.2 system-ui;padding:9px 10px;border:2px solid 
   #sheet{border:0;padding:0;margin:0}
   #sheet svg{width:180mm}
 }
-</style></head>
+</style>
+<meta property="og:site_name" content="Paper &amp; Ledger Co"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Free handwriting practice sheet maker (print or cursive)","description":"Make a free printable handwriting practice sheet for adults: type letters or words, choose print or cursive and a line size, then print. Practise in letter families like c a d g o q.","url":"https://paperandledgerco.github.io/handwriting/","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://paperandledgerco.github.io/#org"}},{"@type":"Organization","@id":"https://paperandledgerco.github.io/#org","name":"Paper & Ledger Co","url":"https://paperandledgerco.github.io/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paperandledgerco.github.io/"},{"@type":"ListItem","position":2,"name":"Handwriting practice sheet maker","item":"https://paperandledgerco.github.io/handwriting/"}]}]}
+</script></head>
 <body>
 <header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#tool">Maker</a><a href="#more">Workbook</a></nav></header>
 <main>
@@ -123,4 +127,5 @@ $('print').onclick = () => window.print();
 Promise.all([document.fonts.load('40px Andika'), document.fonts.load('40px "Playwrite US Modern"')]).finally(draw);
 draw();
 </script>
+<script type="module" src="../assets/utm.js"></script>
 </body></html>
