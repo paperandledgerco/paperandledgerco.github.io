@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer"><title>Connecting Etsy...</title>
+<style>body{font-family:system-ui,sans-serif;background:#FBF4EA;color:#2A2520;display:grid;place-items:center;height:100vh;margin:0}</style>
+</head><body><p id="m">Connecting Paper &amp; Ledger to Etsy&hellip;</p>
+<script>
+// Etsy OAuth requires an https redirect URI. This page only forwards the one-time code (PKCE-protected; useless
+// without the verifier that never leaves the owner's PC) to the local catcher started by etsy_api.py auth.
+var q = location.search;
+if (q && q.length > 1) { location.replace("http://127.0.0.1:8765/callback" + q); }
+else { document.getElementById("m").textContent = "Nothing to do here."; }
+</script></body></html>
