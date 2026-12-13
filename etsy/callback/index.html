@@ -5,7 +5,8 @@
 <script>
 // Etsy OAuth requires an https redirect URI. This page only forwards the one-time code (PKCE-protected; useless
 // without the verifier that never leaves the owner's PC) to the local catcher started by etsy_api.py auth.
-var q = location.search;
-if (q && q.length > 1) { location.replace("http://127.0.0.1:8765/callback" + q); }
+var q = location.search, st = new URLSearchParams(q).get("state") || "";
+var port = (st.split(".")[0] || "").replace(/[^0-9]/g, "");
+if (q && port && +port > 1023 && +port < 65536) { location.replace("http://127.0.0.1:" + port + "/callback" + q); }
 else { document.getElementById("m").textContent = "Nothing to do here."; }
 </script></body></html>
