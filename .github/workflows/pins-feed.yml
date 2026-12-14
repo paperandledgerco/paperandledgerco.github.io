@@ -1,0 +1,21 @@
+# Releases queued pins into the Pinterest RSS feeds (pins/build_feed.py) every hour. Uses only this repo's GITHUB_TOKEN.
+name: pins-feed
+on:
+  schedule: [{ cron: '5 * * * *' }]
+  workflow_dispatch: {}
+  push: { paths: ['pins/queue.json'] }
+concurrency: { group: pins-feed, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python pins/build_feed.py
+      - run: |
+          git config user.name "LEDGER (cloud)"; git config user.email "noreply@anthropic.com"
+          git add pins/*.xml pins/feeds.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "pins: release feed items $(date -u +%F' '%H:%M)Z"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
