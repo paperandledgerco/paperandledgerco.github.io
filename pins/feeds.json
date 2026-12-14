@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-14T20:14:23+00:00",
+ "built_at": "2026-12-14T21:38:24+00:00",
  "feeds": [
   {
    "board": "Small Business Templates",
@@ -15,7 +15,12 @@
    "board": "Budgeting and Financial Organization",
    "feed": "https://paperandledgerco.github.io/pins/feed-budgeting-and-financial-organization.xml",
    "released": 1
+  },
+  {
+   "board": "Resume and Career Templates",
+   "feed": "https://paperandledgerco.github.io/pins/feed-resume-and-career-templates.xml",
+   "released": 1
   }
  ],
- "queued_future": 1
+ "queued_future": 0
 }
