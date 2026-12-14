@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raise percentage &amp; salary counter-offer calculator (free) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free raise calculator: turn a raise percentage into dollars per year, month, paycheck and hour, and see your raise after price increases. Plus a salary counter-offer calculator with rounding, a market-high cap and the 5-year value.">
+<link rel="canonical" href="https://paperandledgerco.github.io/raise-calculator/">
+<meta property="og:title" content="What is your raise really worth, and what should you counter?">
+<meta property="og:description" content="Raise % to dollars per paycheck, your real raise after price increases, and a counter-offer figure you can defend. Free, runs in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/raise-calculator/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.out{grid-template-columns:minmax(0,1fr) auto}select{width:100%;font:600 18px/1.2 system-ui;padding:10px;border:2px solid #b9c2cf;border-radius:10px;background:#FFF8DD;color:var(--ink)}
+details{margin:8px 0}summary{font-weight:700;cursor:pointer}</style>
+<meta property="og:site_name" content="Paper &amp; Ledger Co"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Raise percentage and salary counter-offer calculator","description":"Turn a raise percentage into dollars per year, month, paycheck and hour, compare it with price increases, and work out a rounded salary counter-offer.","url":"https://paperandledgerco.github.io/raise-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://paperandledgerco.github.io/#org"}},{"@type":"Organization","@id":"https://paperandledgerco.github.io/#org","name":"Paper & Ledger Co","url":"https://paperandledgerco.github.io/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paperandledgerco.github.io/"},{"@type":"ListItem","position":2,"name":"Raise and counter-offer calculator","item":"https://paperandledgerco.github.io/raise-calculator/"}]}]}
+</script>
+<!--FAQ-JSONLD-->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a raise percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract your old pay from your new pay and divide by your old pay. Going from $25.00 to $26.50 an hour is $1.50 ÷ $25.00 = 6%. Type your new pay in the calculator above and it shows the percentage for you."}}, {"@type": "Question", "name": "How much higher should I counter a salary offer?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single right percentage. Base it on research: where the offer sits against the pay ranges you find for the same role and location, and what you bring. Many people counter somewhere modestly above the offer and within the market range. The calculator keeps your counter inside the range you enter so the number stays defensible."}}, {"@type": "Question", "name": "What is a walk-away number?", "acceptedAnswer": {"@type": "Answer", "text": "The lowest base salary you would accept, decided before the conversation. Knowing it in advance makes it easier to say no to an offer that does not work for you, or to negotiate other terms such as a sign-on bonus, an earlier review date or extra days off."}}, {"@type": "Question", "name": "Is my raise keeping up with inflation?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the price change since your last raise. If \"raise after the price change\" is negative, your pay buys less than before. The \"pay that only keeps pace\" line shows the salary that would just hold your buying power steady."}}, {"@type": "Question", "name": "Hourly or salary?", "acceptedAnswer": {"@type": "Answer", "text": "Choose \"hour\" and enter your hours per week. The calculator converts to yearly amounts using 52 weeks, so it does not include overtime or unpaid time off."}}]}
+</script><!--/FAQ-JSONLD--></head>
+<body>
+<header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#raise">Raise</a><a href="#counter">Counter-offer</a><a href="#faq">FAQ</a><a href="#files">Kit</a></nav></header>
+<main>
+<h1>Raise percentage and counter-offer calculator</h1>
+<p class="lead">Two quick answers before a pay conversation: what a raise is worth in dollars (and after prices have gone up), and what number to counter with when you hold a job offer.</p>
+
+<section id="raise" class="card" aria-label="Raise calculator">
+<h2 style="margin-top:0">Raise calculator</h2>
+<form id="fr" class="grid" oninput="runRaise()" onsubmit="return false">
+<label>Current pay ($)<input id="cur" inputmode="decimal" value="70000"></label>
+<label>Pay is per<select id="unit" onchange="runRaise()"><option value="year">year</option><option value="hour">hour</option></select></label>
+<label>Hours per week<input id="hpw" inputmode="decimal" value="40"></label>
+<label>Raise (%)<input id="rpct" inputmode="decimal" value="4"></label>
+<label>…or new pay ($, overrides the %)<input id="newpay" inputmode="decimal" value=""></label>
+<label>Price change since your last raise (%, optional)<input id="infl" inputmode="decimal" value="3"></label>
+</form>
+<div id="rerr" class="warn" role="alert"></div>
+<div class="out" aria-live="polite">
+<span>New pay</span><b id="np"></b>
+<span>Raise</span><b id="rp"></b>
+<span>Extra per year</span><b class="big" id="py"></b>
+<span>Extra per month</span><b id="pm"></b>
+<span>Extra per biweekly paycheck (before tax)</span><b id="pc"></b>
+<span>Extra per hour</span><b id="ph"></b>
+<span>Raise after the price change</span><b id="real"></b>
+<span>Pay that only keeps pace with prices</span><b id="kp"></b>
+</div>
+<p class="note">Amounts are before tax and deductions. Use a price-change figure from a public source, such as the Consumer Price Index from the U.S. Bureau of Labor Statistics. The starting numbers are an example, not a recommendation.</p>
+</section>
+
+<section id="counter" class="card" aria-label="Salary counter-offer calculator">
+<h2 style="margin-top:0">Counter-offer calculator</h2>
+<form id="fc" class="grid" oninput="runCounter()" onsubmit="return false">
+<label>Base salary offered ($ per year)<input id="offer" inputmode="decimal" value="78000"></label>
+<label>Counter above the offer (%)<input id="above" inputmode="decimal" value="8"></label>
+<label>Round the counter up to the next ($)<input id="cround" inputmode="decimal" value="500"></label>
+<label>Market high you found for the role ($, optional)<input id="mhigh" inputmode="decimal" value="92000"></label>
+<label>Assumed yearly raise for the 5-year view (%)<input id="growth" inputmode="decimal" value="3"></label>
+<label>Your walk-away number ($, optional)<input id="walk" inputmode="decimal" value="76000"></label>
+</form>
+<div id="cerr" class="warn" role="alert"></div>
+<div class="out" aria-live="polite">
+<span>Counter by your %</span><b id="bp"></b>
+<span>Suggested counter</span><b class="big" id="sg"></b>
+<span>Adds per year</span><b id="ex"></b>
+<span>Adds per month</span><b id="exm"></b>
+<span>Adds per biweekly paycheck</span><b id="exp"></b>
+<span>Adds over 5 years</span><b id="ex5"></b>
+<span>Walk-away check</span><b id="wk"></b>
+</div>
+<p id="cmsg" class="note"></p>
+<p class="note">The suggested counter is your percentage above the offer, rounded up, never below the offer and never above the market high you enter. The market range is yours to research (job postings that list pay, government wage data, salary surveys): this page supplies no salary data. Starting numbers are the fictional example from our negotiation kit. No promise that any employer will agree; not legal, financial or career advice.</p>
+</section>
+
+<h2>The formulas</h2>
+<p><b>Raise %</b> = (new pay − old pay) ÷ old pay. A 4% raise on $70,000 is $2,800 a year, about $233 a month or $108 per biweekly paycheck before tax.</p>
+<p><b>Raise after price changes</b> = (1 + raise) ÷ (1 + price change) − 1. A 4% raise when prices rose 3% is a real raise of about 1%. A raise smaller than the price change is a pay cut in what your money buys.</p>
+<p><b>5-year value of a counter</b>: the extra pay in year one keeps growing with every later raise. At a 3% yearly raise, $6,500 more today adds about $34,500 over five years.</p>
+
+<h2 id="faq">Raise and counter-offer questions</h2>
+<details><summary>How do I calculate a raise percentage?</summary><p>Subtract your old pay from your new pay and divide by your old pay. Going from $25.00 to $26.50 an hour is $1.50 ÷ $25.00 = 6%. Type your new pay in the calculator above and it shows the percentage for you.</p></details>
+<details><summary>How much higher should I counter a salary offer?</summary><p>There is no single right percentage. Base it on research: where the offer sits against the pay ranges you find for the same role and location, and what you bring. Many people counter somewhere modestly above the offer and within the market range. The calculator keeps your counter inside the range you enter so the number stays defensible.</p></details>
+<details><summary>What is a walk-away number?</summary><p>The lowest base salary you would accept, decided before the conversation. Knowing it in advance makes it easier to say no to an offer that does not work for you, or to negotiate other terms such as a sign-on bonus, an earlier review date or extra days off.</p></details>
+<details><summary>Is my raise keeping up with inflation?</summary><p>Enter the price change since your last raise. If "raise after the price change" is negative, your pay buys less than before. The "pay that only keeps pace" line shows the salary that would just hold your buying power steady.</p></details>
+<details><summary>Hourly or salary?</summary><p>Choose "hour" and enter your hours per week. The calculator converts to yearly amounts using 52 weeks, so it does not include overtime or unpaid time off.</p></details>
+
+<h2 id="files">Bring a number and the words to ask for it</h2>
+<div class="card">
+<p><b>Salary Negotiation &amp; Raise Request Kit: Counter-Offer Calculator + Scripts</b> (Excel, $12.99): a Counter-offer sheet like the one above that also shows where the offer sits in your market low/middle/high range; a Raise request sheet that suggests an ask from the keep-pace salary, the market middle and your target raise; offer comparison (current job + 3 offers, first-year value); 5 email and phone scripts that fill in your names and figures, with 8 replies to common objections; a wins log and a negotiation tracker.</p>
+<p><a class="btn" href="https://paperandledgerco.gumroad.com/l/salary-negotiation-raise-kit?utm_source=site&amp;utm_medium=tool&amp;utm_campaign=seo_tools&amp;utm_content=raise-calculator">See the kit $12.99</a></p>
+<p class="note">Excel workbook (.xlsx), no macros, with a blank and a filled fictional example. Built with AI-assisted code; formulas recalculated and checked by automated tests in Microsoft Excel and LibreOffice. Google Sheets and Numbers not tested. It does not supply salary data and cannot promise an employer will agree.</p></div>
+</main>
+<footer><a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+<script type="module">
+import {raise, counter} from '../assets/raise.js';
+const $ = (id) => document.getElementById(id);
+const money = (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const whole = (v) => (v < 0 ? '−' : '') + '$' + Math.round(Math.abs(v)).toLocaleString('en-US');
+const pct = (v) => (v < 0 ? '−' : '') + (Math.abs(v) * 100).toFixed(2) + '%';
+window.runRaise = () => {
+  const unit = $('unit').value;
+  const r = raise({current: $('cur').value, unit, hoursPerWeek: $('hpw').value, raisePct: $('rpct').value.trim(), newPay: $('newpay').value.trim(), inflationPct: $('infl').value});
+  $('rerr').textContent = r.error || '';
+  const ids = ['np', 'rp', 'py', 'pm', 'pc', 'ph', 'real', 'kp'];
+  if (r.error) {ids.forEach((i) => $(i).textContent = '–'); return;}
+  const per = unit === 'hour' ? ' /hr' : ' /yr';
+  $('np').textContent = money(r.newPay) + per; $('rp').textContent = pct(r.pct);
+  $('py').textContent = money(r.perYear); $('py').style.color = r.perYear < 0 ? 'var(--red)' : '';
+  $('pm').textContent = money(r.perMonth); $('pc').textContent = money(r.perPaycheck);
+  $('ph').textContent = r.perHour === null ? '–' : money(r.perHour);
+  $('real').textContent = pct(r.realPct); $('real').style.color = r.realPct < 0 ? 'var(--red)' : 'var(--green)';
+  $('kp').textContent = money(r.keepPace) + per;
+};
+window.runCounter = () => {
+  const c = counter({offer: $('offer').value, abovePct: $('above').value, roundTo: $('cround').value, marketHigh: $('mhigh').value, yearlyRaisePct: $('growth').value, walkAway: $('walk').value});
+  $('cerr').textContent = c.error || '';
+  const ids = ['bp', 'sg', 'ex', 'exm', 'exp', 'ex5', 'wk'];
+  if (c.error) {ids.forEach((i) => $(i).textContent = '–'); $('cmsg').textContent = ''; return;}
+  $('bp').textContent = whole(c.byPct); $('sg').textContent = whole(c.suggested); $('ex').textContent = whole(c.extra);
+  $('exm').textContent = money(c.perMonth); $('exp').textContent = money(c.perPaycheck); $('ex5').textContent = whole(c.fiveYear);
+  $('wk').textContent = c.walkAway === null ? '–' : c.walkAway === 'meets' ? 'Offer meets it' : 'Offer is below it';
+  $('wk').style.color = c.walkAway === 'below' ? 'var(--red)' : c.walkAway === 'meets' ? 'var(--green)' : '';
+  $('cmsg').textContent = c.atOrAboveHigh ? 'The offer is already at or above the market high you entered: consider negotiating other terms (sign-on bonus, review date, days off).'
+    : c.capped ? 'Your percentage would go past the market high, so the suggestion is capped there.' : '';
+};
+runRaise(); runCounter();
+</script>
+<script type="module" src="../assets/utm.js"></script>
+</body></html>

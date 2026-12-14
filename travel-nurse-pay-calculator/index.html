@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel nurse pay package calculator: compare offers side by side (free) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free travel nurse pay calculator: compare up to 3 pay packages side by side. Taxable rate, housing and meals stipends, overtime, bonus and your own costs become a blended hourly rate and a net per week that counts unpaid weeks.">
+<link rel="canonical" href="https://paperandledgerco.github.io/travel-nurse-pay-calculator/">
+<meta property="og:title" content="Which travel nurse offer actually pays more?">
+<meta property="og:description" content="Put up to 3 pay packages side by side: blended hourly rate, stipend share and net per week after your own costs and unpaid weeks. Free, runs in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/travel-nurse-pay-calculator/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.cmp{table-layout:fixed}.cmp th[scope=row]{font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:700;width:40%}
+.cmp td{padding:4px 3px}.cmp input{font-size:16px;padding:6px;border-radius:8px}.cmp tr.sec th{padding-top:14px;font-size:13px}
+.cmp td.o{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.cmp tr.key td.o{font:800 19px/1.2 Georgia,serif;color:var(--green)}
+.wrap{overflow-x:auto}details{margin:8px 0}summary{font-weight:700;cursor:pointer}
+@media(max-width:560px){.cmp th[scope=row]{font-size:13px;width:37%}.cmp input{font-size:15px;padding:5px}}</style>
+<meta property="og:site_name" content="Paper &amp; Ledger Co"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Travel nurse pay package comparison calculator","description":"Compare up to 3 travel nurse pay packages on blended hourly rate, stipend share and net per week after your own costs and unpaid weeks.","url":"https://paperandledgerco.github.io/travel-nurse-pay-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://paperandledgerco.github.io/#org"}},{"@type":"Organization","@id":"https://paperandledgerco.github.io/#org","name":"Paper & Ledger Co","url":"https://paperandledgerco.github.io/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paperandledgerco.github.io/"},{"@type":"ListItem","position":2,"name":"Travel nurse pay package calculator","item":"https://paperandledgerco.github.io/travel-nurse-pay-calculator/"}]}]}
+</script>
+<!--FAQ-JSONLD-->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I compare two travel nurse contracts?", "acceptedAnswer": {"@type": "Answer", "text": "Put both on the same footing: the same hours basis, both stipends, any bonus and travel reimbursement, and the costs you will actually pay in each city. Then divide what is left by the weeks the contract really occupies, including time off between assignments. The offer with the highest advertised weekly gross is not always the one that leaves you the most."}}, {"@type": "Question", "name": "What is a blended rate?", "acceptedAnswer": {"@type": "Answer", "text": "The whole weekly package (taxable pay plus stipends) divided by the hours you are paid for. It makes offers easier to compare at a glance, but it hides how much of the pay is stipend and ignores your own costs, which is why the calculator also shows net per week."}}, {"@type": "Question", "name": "Are travel nurse stipends taxable?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your circumstances, so this calculator does not decide it. The IRS treats reimbursements for travel away from your tax home differently from wages; whether that applies to you depends on facts such as where your tax home is. See IRS Publication 463 and ask a tax professional before relying on stipends being tax-free."}}, {"@type": "Question", "name": "Why does a low taxable rate matter if the weekly total is the same?", "acceptedAnswer": {"@type": "Answer", "text": "Ask the recruiter how overtime, missed or cancelled shifts and any guaranteed-hours clause are paid. These are often tied to the taxable hourly rate rather than the weekly total, so two packages with the same weekly total can pay differently when your hours change. Read each contract."}}, {"@type": "Question", "name": "What should I count as unpaid weeks?", "acceptedAnswer": {"@type": "Answer", "text": "The time you expect to be without pay before or after this contract: credentialing, travel days, a planned break or the usual gap before your next assignment. Counting it shows what the contract is worth per week of your year, not just per week worked."}}]}
+</script><!--/FAQ-JSONLD--></head>
+<body>
+<header><a class="brand" href="../">Paper &amp; Ledger Co</a><nav><a href="#calc">Calculator</a><a href="#faq">FAQ</a><a href="#files">Tracker</a></nav></header>
+<main>
+<h1>Travel nurse pay package calculator</h1>
+<p class="lead">Recruiters quote a weekly package: a taxable hourly rate plus housing and meals stipends, sometimes overtime, a bonus and travel money. Put up to three offers side by side and see which one leaves you the most per week once your own costs and the unpaid weeks between contracts are counted.</p>
+
+<section id="calc" class="card" aria-label="Travel nurse pay package comparison">
+<div class="wrap"><table class="cmp">
+<thead><tr><th scope="col">Weekly figures as the offer states them</th><th scope="col">Offer A</th><th scope="col">Offer B</th><th scope="col">Offer C</th></tr></thead>
+<tbody id="in"></tbody>
+<tbody id="out" aria-live="polite"></tbody>
+</table></div>
+<div id="err" class="warn" role="alert"></div>
+<p id="msg" class="note"></p>
+<p class="note">Starting numbers are three fictional offers from our tracker's example. Results are before income tax. This page shows the taxable/stipend split as each offer states it; it does not decide how any part is taxed and is not tax, legal or financial advice. Whether stipends can be paid tax-free depends on your own facts (for example, whether you keep a tax home): ask a tax professional.</p>
+</section>
+
+<h2>What the numbers mean</h2>
+<ul>
+<li><b>Weekly taxable pay</b> = taxable hourly rate × guaranteed hours + overtime rate × expected overtime hours.</li>
+<li><b>Blended hourly rate</b> = (weekly taxable pay + weekly stipends) ÷ paid hours. It is the number recruiters often advertise.</li>
+<li><b>Stipend share</b> = stipends as a percentage of the weekly total. A high share means more of the package depends on how stipends are treated for you.</li>
+<li><b>Net per week</b> = (everything the contract pays, including bonus and travel money, minus your own housing, insurance, other weekly costs and travel) ÷ (contract weeks + unpaid weeks). A contract that leaves a two-week gap before the next one is worth less than its weekly number suggests.</li>
+</ul>
+
+<h2 id="faq">Travel nurse pay questions</h2>
+<details><summary>How do I compare two travel nurse contracts?</summary><p>Put both on the same footing: the same hours basis, both stipends, any bonus and travel reimbursement, and the costs you will actually pay in each city. Then divide what is left by the weeks the contract really occupies, including time off between assignments. The offer with the highest advertised weekly gross is not always the one that leaves you the most.</p></details>
+<details><summary>What is a blended rate?</summary><p>The whole weekly package (taxable pay plus stipends) divided by the hours you are paid for. It makes offers easier to compare at a glance, but it hides how much of the pay is stipend and ignores your own costs, which is why the calculator also shows net per week.</p></details>
+<details><summary>Are travel nurse stipends taxable?</summary><p>It depends on your circumstances, so this calculator does not decide it. The IRS treats reimbursements for travel away from your tax home differently from wages; whether that applies to you depends on facts such as where your tax home is. See IRS Publication 463 and ask a tax professional before relying on stipends being tax-free.</p></details>
+<details><summary>Why does a low taxable rate matter if the weekly total is the same?</summary><p>Ask the recruiter how overtime, missed or cancelled shifts and any guaranteed-hours clause are paid. These are often tied to the taxable hourly rate rather than the weekly total, so two packages with the same weekly total can pay differently when your hours change. Read each contract.</p></details>
+<details><summary>What should I count as unpaid weeks?</summary><p>The time you expect to be without pay before or after this contract: credentialing, travel days, a planned break or the usual gap before your next assignment. Counting it shows what the contract is worth per week of your year, not just per week worked.</p></details>
+
+<h2 id="files">Compare up to four offers and keep your assignment records in one file</h2>
+<div class="card">
+<p><b>Travel Nurse Contract Comparison &amp; Tax-Home Records Tracker</b> (Excel, $14.99): the same comparison as this page for up to 4 offers side by side, with a rank and the gap to the best offer; plus an Assignments log (40 rows, with taxable pay and stipends estimated inside each tax year), an Expenses log (400 rows, 9 categories), Tax-home records (200 rows), a 10-item home base checklist and a Year summary.</p>
+<p><a class="btn" href="https://paperandledgerco.gumroad.com/l/travel-nurse-contract-comparison-tracker?utm_source=site&amp;utm_medium=tool&amp;utm_campaign=seo_tools&amp;utm_content=travel-nurse-pay-calculator">See the tracker $14.99</a></p>
+<p class="note">Excel workbook (.xlsx), no macros, with a blank and a filled fictional example. Built with AI-assisted code; formulas recalculated and checked by automated tests in Microsoft Excel and LibreOffice. Google Sheets and Numbers not tested. It keeps records and compares offers as written; it makes no tax determination.</p></div>
+</main>
+<footer><a href="../">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></footer>
+<script type="module">
+import {compare} from '../assets/tn.js';
+const $ = (id) => document.getElementById(id);
+// [key, label, offer A, B, C] - offers A-C = fictional example offers 1-3 of the tracker
+const ROWS = [['#', 'The contract'], ['weeks', 'Contract length (weeks)', 13, 13, 13], ['hours', 'Guaranteed hours per week', 36, 36, 48],
+  ['rate', 'Taxable hourly rate ($)', 28, 41, 31.5], ['otHours', 'Expected overtime hours per week', 4, 0, 0], ['otRate', 'Overtime hourly rate ($)', 42, 0, 0],
+  ['housing', 'Housing stipend per week ($)', 1150, 800, 900], ['meals', 'Meals & incidentals stipend per week ($)', 420, 300, 350],
+  ['bonus', 'Sign-on or completion bonus, total ($)', 1000, 2000, 0], ['travelPay', 'Travel reimbursement, total ($)', 600, 500, 400],
+  ['#', 'Your own costs'], ['myHousing', 'Your housing per week ($)', 350, 480, 300], ['insurance', 'Your health insurance per week ($)', 55, 60, 50],
+  ['otherCosts', 'Other weekly costs ($)', 90, 120, 80], ['travelCost', 'Travel there and back, total ($)', 450, 600, 300],
+  ['unpaidWeeks', 'Unpaid weeks before or after', 1, 2, 0]];
+const OUT = [['taxable', 'Weekly taxable pay', 'm'], ['stipends', 'Weekly stipends', 'm'], ['weekly', 'Weekly total', 'm'],
+  ['blended', 'Blended hourly rate', 'm'], ['stipendShare', 'Stipend share of weekly pay', 'p'], ['total', 'Contract total', 'm'],
+  ['costs', 'Your costs', 'm'], ['net', 'Net before income tax', 'm'], ['netPerWeek', 'Net per week (incl. unpaid weeks)', 'm', 'key'],
+  ['rank', 'Rank (1 = most per week)', 'r'], ['gap', 'Behind the best, per week', 'm']];
+const L = ['A', 'B', 'C'];
+$('in').innerHTML = ROWS.map(([k, label, ...v]) => k === '#' ? `<tr class="sec"><th scope="col" colspan="4">${label}</th></tr>` :
+  `<tr><th scope="row">${label}</th>` + v.map((x, i) => `<td><input id="${k}${i}" inputmode="decimal" aria-label="Offer ${L[i]}: ${label}" value="${x}"></td>`).join('') + '</tr>').join('');
+$('out').innerHTML = '<tr class="sec"><th scope="col" colspan="4">Results</th></tr>' + OUT.map(([k, label, , cls]) =>
+  `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${label}</th>` + L.map((_, i) => `<td class="o" id="o_${k}${i}"></td>`).join('') + '</tr>').join('');
+const money = (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmt = (t, v) => t === 'm' ? money(v) : t === 'p' ? (v * 100).toFixed(0) + '%' : String(v);
+window.run = () => {
+  const offers = L.map((_, i) => Object.fromEntries(ROWS.filter((r) => r[0] !== '#').map(([k]) => [k, $(k + i).value])));
+  // an offer column left completely empty is ignored
+  const used = offers.map((o) => Object.values(o).some((x) => String(x).trim() !== '' && Number(x) !== 0));
+  const res = compare(offers.map((o, i) => used[i] ? o : {weeks: 0}));
+  const errs = [];
+  res.forEach((r, i) => {
+    OUT.forEach(([k, , t]) => { $('o_' + k + i).textContent = (!used[i] || r.error) ? '–' : fmt(t, r[k]); });
+    if (used[i] && r.error) errs.push(`Offer ${L[i]}: ${r.error}`);
+  });
+  $('err').textContent = errs.join(' ');
+  const ok = res.map((r, i) => used[i] && !r.error ? i : -1).filter((i) => i >= 0);
+  if (ok.length >= 2) {
+    const best = ok.reduce((a, b) => res[b].netPerWeek > res[a].netPerWeek ? b : a);
+    const topBlend = ok.reduce((a, b) => res[b].blended > res[a].blended ? b : a);
+    $('msg').textContent = `Offer ${L[best]} leaves the most per week.` + (topBlend !== best ? ` Offer ${L[topBlend]} has the highest blended rate, but less is left once costs and unpaid weeks are counted.` : '');
+  } else $('msg').textContent = '';
+};
+document.querySelector('.cmp').addEventListener('input', run);
+run();
+</script>
+<script type="module" src="../assets/utm.js"></script>
+</body></html>

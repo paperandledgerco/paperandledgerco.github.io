@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commercial cleaning bid calculator (free, by production rate) | Paper &amp; Ledger Co</title>
+<meta name="description" content="Free commercial cleaning bid calculator: build a monthly janitorial bid from square feet, your crew's production rate, visits per week, wages, supplies, travel, overhead and target margin. See your margin at the client's budget.">
+<link rel="canonical" href="https://paperandledgerco.github.io/cleaning/commercial-bid-calculator/">
+<meta property="og:title" content="Commercial cleaning bid calculator: price from your production rate">
+<meta property="og:description" content="Square feet ÷ your production rate = hours. Add labor, supplies, travel, overhead and margin to get a monthly bid you can defend. Free, runs in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://paperandledgerco.github.io/cleaning/commercial-bid-calculator/">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>.rows{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:8px}
+.rows .h{font-size:13px;font-weight:700;color:var(--ink2)}.rows input{font-size:17px;padding:8px}
+.out{grid-template-columns:minmax(0,1fr) auto}fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:800;margin-bottom:6px}
+details{margin:8px 0}summary{font-weight:700;cursor:pointer}
+@media(max-width:560px){.rows{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:6px}.rows input{font-size:16px;padding:6px}}</style>
+<meta property="og:site_name" content="Paper &amp; Ledger Co"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Commercial cleaning bid calculator","description":"Build a monthly commercial cleaning bid from square feet, production rate, visits per week, wages, supplies, travel, overhead and target margin.","url":"https://paperandledgerco.github.io/cleaning/commercial-bid-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://paperandledgerco.github.io/#org"}},{"@type":"Organization","@id":"https://paperandledgerco.github.io/#org","name":"Paper & Ledger Co","url":"https://paperandledgerco.github.io/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://paperandledgerco.github.io/"},{"@type":"ListItem","position":2,"name":"Cleaning job price calculator","item":"https://paperandledgerco.github.io/cleaning/"},{"@type":"ListItem","position":3,"name":"Commercial cleaning bid calculator","item":"https://paperandledgerco.github.io/cleaning/commercial-bid-calculator/"}]}]}
+</script>
+<!--FAQ-JSONLD-->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I bid a commercial cleaning job?", "acceptedAnswer": {"@type": "Answer", "text": "Walk the building and measure each area. Decide how often each area is cleaned. Convert square feet into labor hours with your production rate. Then price those hours with your real wage, payroll burden, supplies, travel and overhead, and add the margin you need. The calculator above does the arithmetic once you have those inputs."}}, {"@type": "Question", "name": "What production rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Your own. Time your crew on a few similar jobs and divide the square feet cleaned by the labor-hours spent. Published production-rate tables exist, but carpet versus hard floor, clutter, restroom count and the scope you agreed change the rate a lot. A rate that is too optimistic is the most common way a bid loses money."}}, {"@type": "Question", "name": "Should I bid by price per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "Use price per square foot as a sanity check, not as the starting point. Two buildings of the same size can need very different hours. The calculator shows your bid per square foot so you can compare it with what you see locally after you have built the price from hours."}}, {"@type": "Question", "name": "What if the client's budget is lower than my bid?", "acceptedAnswer": {"@type": "Answer", "text": "Type their number in the budget box. The calculator shows the margin you would earn at that price. You can then reduce scope (fewer visits or areas), accept a thinner margin knowingly, or walk away."}}, {"@type": "Question", "name": "What should payroll burden include?", "acceptedAnswer": {"@type": "Answer", "text": "The employer costs on top of wages, expressed as a percentage of wages: employer payroll taxes, workers' compensation, and any benefits or paid time off you fund. Ask your accountant or payroll provider for your actual figure."}}]}
+</script><!--/FAQ-JSONLD--></head>
+<body>
+<header><a class="brand" href="../../">Paper &amp; Ledger Co</a><nav><a href="#calc">Calculator</a><a href="#faq">FAQ</a><a href="#files">Bid workbook</a></nav></header>
+<main>
+<h1>Commercial cleaning bid calculator</h1>
+<p class="lead">Price an office, clinic or small building from the hours it really takes your crew, not from a price per square foot you found online. Square feet ÷ your production rate gives hours; labor, supplies, travel, overhead and your target margin turn those hours into a monthly bid.</p>
+
+<section id="calc" class="card" aria-label="Commercial cleaning bid calculator">
+<form id="f" oninput="run()" onsubmit="return false">
+<fieldset><legend>The building</legend>
+<div class="grid">
+<label>Service nights per week (1-7)<input id="nights" inputmode="decimal" value="5"></label>
+<label>Miles one way to the site<input id="miles" inputmode="decimal" value="9"></label>
+</div></fieldset>
+<fieldset><legend>Areas (leave unused rows at 0 sq ft)</legend>
+<div class="rows" aria-hidden="true"><span class="h">Area</span><span class="h">Sq ft</span><span class="h">Sq ft per labor-hour</span><span class="h">Visits per week</span></div>
+<div id="areas"></div>
+<div class="grid"><label>Periodic work: hours per year (carpet extraction, strip &amp; wax, windows)<input id="periodic" inputmode="decimal" value="60"></label></div>
+</fieldset>
+<fieldset><legend>Your costs and margin</legend>
+<div class="grid">
+<label>Cleaner wage per hour ($)<input id="wage" inputmode="decimal" value="17"></label>
+<label>Payroll burden (% of wages)<input id="burden" inputmode="decimal" value="15"></label>
+<label>Supplies per labor-hour ($)<input id="supplies" inputmode="decimal" value="1.80"></label>
+<label>Travel cost per mile ($)<input id="cpm" inputmode="decimal" value="0.70"></label>
+<label>Overhead (% of direct cost)<input id="overhead" inputmode="decimal" value="10"></label>
+<label>Target profit margin (% of price)<input id="margin" inputmode="decimal" value="20"></label>
+<label>Round bid up to the nearest ($, 0 = none)<input id="round" inputmode="decimal" value="25"></label>
+<label>Minimum monthly bid ($)<input id="minbid" inputmode="decimal" value="400"></label>
+<label>Client's monthly budget, if they named one ($)<input id="budget" inputmode="decimal" value="2700"></label>
+</div></fieldset>
+</form>
+<div id="err" class="warn" role="alert"></div>
+<div class="out" aria-live="polite">
+<span>Monthly labor hours</span><b id="hrs"></b>
+<span>Cleaner-hours per service night</span><b id="pn"></b>
+<span>Labor (wage + burden)</span><b id="lab"></b>
+<span>Supplies</span><b id="sup"></b>
+<span>Travel</span><b id="trv"></b>
+<span>Overhead</span><b id="ovh"></b>
+<span>Total cost per month</span><b id="cost"></b>
+<span>Bid per month</span><b class="big" id="price"></b>
+<span>Profit per month</span><b id="profit"></b>
+<span>Real margin</span><b id="real"></b>
+<span>Bid per labor-hour</span><b id="plh"></b>
+<span>Bid per sq ft per month</span><b id="psf"></b>
+<span>Annual contract value</span><b id="annual"></b>
+<span id="bl">Margin at the client's budget</span><b id="bm"></b>
+</div>
+<p id="msg" class="note"></p>
+<p class="note">Starting numbers are the fictional example from our bid workbook (a 12,500 sq ft office). The production rates are illustrative, not industry benchmarks: time your own crew and use those numbers. Not tax, legal or accounting advice.</p>
+</section>
+
+<h2>How the bid is built</h2>
+<ol>
+<li><b>Hours per visit</b> for each area = square feet ÷ sq ft cleaned per labor-hour. Weekly hours = hours per visit × visits per week.</li>
+<li><b>Monthly labor hours</b> = weekly hours × 52 ÷ 12, plus periodic hours per year ÷ 12.</li>
+<li><b>Direct cost</b> = hours × wage × (1 + burden) + hours × supplies + a round trip to the site every service night.</li>
+<li><b>Total cost</b> = direct cost + overhead (a percentage of direct cost for insurance, supervision, software and equipment).</li>
+<li><b>Bid</b> = total cost ÷ (1 − target margin), rounded up to your step and never below your minimum.</li>
+</ol>
+<p>Dividing by (1 − margin) is what keeps the margin you asked for. Adding 20% to cost only leaves about 16.7% of the price as profit. The same mistake is explained for house cleaning on our <a href="../">cleaning job price calculator</a>.</p>
+
+<h2 id="faq">Questions cleaning contractors ask</h2>
+<details><summary>How do I bid a commercial cleaning job?</summary><p>Walk the building and measure each area. Decide how often each area is cleaned. Convert square feet into labor hours with your production rate. Then price those hours with your real wage, payroll burden, supplies, travel and overhead, and add the margin you need. The calculator above does the arithmetic once you have those inputs.</p></details>
+<details><summary>What production rate should I use?</summary><p>Your own. Time your crew on a few similar jobs and divide the square feet cleaned by the labor-hours spent. Published production-rate tables exist, but carpet versus hard floor, clutter, restroom count and the scope you agreed change the rate a lot. A rate that is too optimistic is the most common way a bid loses money.</p></details>
+<details><summary>Should I bid by price per square foot?</summary><p>Use price per square foot as a sanity check, not as the starting point. Two buildings of the same size can need very different hours. The calculator shows your bid per square foot so you can compare it with what you see locally after you have built the price from hours.</p></details>
+<details><summary>What if the client's budget is lower than my bid?</summary><p>Type their number in the budget box. The calculator shows the margin you would earn at that price. You can then reduce scope (fewer visits or areas), accept a thinner margin knowingly, or walk away.</p></details>
+<details><summary>What should payroll burden include?</summary><p>The employer costs on top of wages, expressed as a percentage of wages: employer payroll taxes, workers' compensation, and any benefits or paid time off you fund. Ask your accountant or payroll provider for your actual figure.</p></details>
+
+<h2 id="files">Bid every building the same way, and track which bids you win</h2>
+<div class="card">
+<p><b>Commercial Cleaning Bid Calculator: Production Rates, Frequency &amp; Margin</b> (Excel, $19.99): the same method as this page in a workbook you keep. A Rates sheet with your wage, burden, supplies, travel, overhead, margin, minimum bid, rounding and 8 area types with your own production rates; a Bid sheet with 12 area lines with visits per week, 5 periodic tasks, cost, bid, profit, real margin and the margin at the client's budget; and a Bid log for 50 bids with win rate, won monthly revenue, pending value and the margin of won bids.</p>
+<p><a class="btn" href="https://paperandledgerco.gumroad.com/l/commercial-cleaning-bid-calculator?utm_source=site&amp;utm_medium=tool&amp;utm_campaign=seo_tools&amp;utm_content=commercial-bid-calculator">See the bid workbook $19.99</a></p>
+<p class="note">Excel workbook (.xlsx), no macros, with a blank and a filled fictional example. Built with AI-assisted code; formulas recalculated and checked by automated tests in Microsoft Excel and LibreOffice. Google Sheets and Numbers not tested. It does not supply market prices or production rates: you enter your own.</p></div>
+<p>Pricing homes instead? Use the free <a href="../">house cleaning job price calculator</a>.</p>
+</main>
+<footer><a href="../../">Home</a> · <a href="../">Cleaning</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a></footer>
+<script type="module">
+import {bid} from '../../assets/bid.js';
+const $ = (id) => document.getElementById(id);
+const AREAS = [['Open office floor', 6000, 4000, 5], ['Private offices', 2000, 3000, 5], ['Restrooms', 800, 1000, 5],
+  ['Break room', 500, 1500, 5], ['Lobby & corridors', 1700, 5000, 5], ['Meeting rooms', 1500, 3500, 2], ['', 0, 3000, 5], ['', 0, 3000, 5]];
+const box = $('areas');
+AREAS.forEach(([name, sf, rate, v], i) => {
+  const row = document.createElement('div'); row.className = 'rows';
+  const k = i + 1;
+  row.innerHTML = `<input id="an${k}" aria-label="Area ${k} name" value="${name}" placeholder="Area ${k}">` +
+    `<input id="sf${k}" inputmode="decimal" aria-label="Area ${k} square feet" value="${sf}">` +
+    `<input id="rt${k}" inputmode="decimal" aria-label="Area ${k} square feet per labor-hour" value="${rate}">` +
+    `<input id="vs${k}" inputmode="decimal" aria-label="Area ${k} visits per week" value="${v}">`;
+  box.appendChild(row);
+});
+const money = (v) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (v) => (v * 100).toFixed(1) + '%';
+const OUT = ['hrs', 'pn', 'lab', 'sup', 'trv', 'ovh', 'cost', 'price', 'profit', 'real', 'plh', 'psf', 'annual', 'bm'];
+window.run = () => {
+  const areas = AREAS.map((_, i) => ({sqft: $('sf' + (i + 1)).value, rate: $('rt' + (i + 1)).value, visits: $('vs' + (i + 1)).value}));
+  const r = bid({areas, visitsPerWeek: $('nights').value, periodicHoursPerYear: $('periodic').value, wage: $('wage').value,
+    burdenPct: $('burden').value, suppliesPerHour: $('supplies').value, milesOneWay: $('miles').value, costPerMile: $('cpm').value,
+    overheadPct: $('overhead').value, marginPct: $('margin').value, roundTo: $('round').value, minBid: $('minbid').value, clientBudget: $('budget').value});
+  $('err').textContent = r.error || '';
+  if (r.error) {OUT.forEach((i) => $(i).textContent = '–'); $('msg').textContent = ''; return;}
+  $('hrs').textContent = r.hours.toFixed(2); $('pn').textContent = r.hoursPerNight.toFixed(2);
+  $('lab').textContent = money(r.labor); $('sup').textContent = money(r.supplies); $('trv').textContent = money(r.travel);
+  $('ovh').textContent = money(r.overhead); $('cost').textContent = money(r.cost); $('price').textContent = money(r.price);
+  $('profit').textContent = money(r.profit); $('real').textContent = pct(r.realMargin);
+  $('plh').textContent = r.perLaborHour === null ? '–' : money(r.perLaborHour);
+  $('psf').textContent = r.perSqft === null ? '–' : '$' + r.perSqft.toFixed(3);
+  $('annual').textContent = money(r.annual);
+  $('bm').textContent = r.budgetMargin === null ? '–' : pct(r.budgetMargin);
+  $('bm').style.color = r.budgetMargin !== null && r.budgetMargin < Number($('margin').value) / 100 ? 'var(--red)' : '';
+  const notes = [];
+  if (r.minApplied) notes.push('Your minimum monthly bid sets the price here.');
+  if (r.budgetGap !== null) notes.push(r.budgetGap < 0 ? `The client's budget is ${money(-r.budgetGap)} below your bid.` : `The client's budget is ${money(r.budgetGap)} at or above your bid.`);
+  if (r.budgetMargin !== null && r.budgetMargin < 0) notes.push('At the client\'s budget you would lose money every month.');
+  $('msg').textContent = notes.join(' ');
+};
+run();
+</script>
+<script type="module" src="../../assets/utm.js"></script>
+</body></html>
