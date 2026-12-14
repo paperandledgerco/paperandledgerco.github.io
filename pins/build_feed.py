@@ -42,5 +42,5 @@ for board, items in boards.items():
     (HERE / name).write_text('\n'.join(out) + '\n', encoding='utf-8')
     index.append({'board': board, 'feed': f'{SITE}/pins/{name}', 'released': len(items)})
 (HERE / 'feeds.json').write_text(json.dumps({'built_at': now.isoformat(timespec='seconds'), 'feeds': index,
-                                             'queued_future': sum(1 for i in q if i['release_at'] > now.isoformat())}, indent=1) + '\n', encoding='utf-8')
+                                             'queued_future': sum(1 for i in q if dt.datetime.fromisoformat(i['release_at'].replace('Z', '+00:00')) > now)}, indent=1) + '\n', encoding='utf-8')
 print(json.dumps(index))
