@@ -1,7 +1,7 @@
 # Releases queued pins into the Pinterest RSS feeds (pins/build_feed.py) every hour. Uses only this repo's GITHUB_TOKEN.
 name: pins-feed
 on:
-  schedule: [{ cron: '5 * * * *' }]
+  schedule: [{ cron: '17 * * * *' }]   # off the top of the hour (GitHub drops busy-minute runs); last cron edit must be by a linked account or the schedule never fires
   workflow_dispatch: {}
   push: { paths: ['pins/queue.json'] }
 concurrency: { group: pins-feed, cancel-in-progress: false }
