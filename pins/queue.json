@@ -42,5 +42,38 @@
   "release_at": "2026-12-14T20:23:00Z",
   "orig_link": "https://paperandledgerco.gumroad.com/l/salary-negotiation-raise-kit?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261214&utm_content=C261214_02_offer_worth",
   "product": "salary_kit"
+ },
+ {
+  "id": "C261214_01_bid_feet",
+  "image": "queue/C261214_01_bid_feet.jpg",
+  "title": "Janitorial bid spreadsheet: monthly office cleaning price and margin by area",
+  "description": "How to bid commercial cleaning: this janitorial bid calculator totals the square footage, prices the month and shows your real margin before you send the bid. Fictional example: 12,500 sq ft, $2,950.00 per month, 20.1% margin. Excel template.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261214&utm_content=C261214_01_bid_feet#commercial_bid",
+  "board": "Small Business Templates",
+  "release_at": "2026-12-22T14:10:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/commercial-cleaning-bid-calculator?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261214&utm_content=C261214_01_bid_feet",
+  "product": "commercial_bid"
+ },
+ {
+  "id": "C261216_01_host_lines",
+  "image": "queue/C261216_01_host_lines.jpg",
+  "title": "Short-term rental expense spreadsheet: yearly totals by Schedule E style category",
+  "description": "Rental host? This rental host spreadsheet sorts every expense into categories that follow the Schedule E expense lines and totals them for the year: cleaning, mortgage interest, utilities and more. Fictional example: $33,804.48 total. Excel. Record-keeping only, not tax advice.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261216&utm_content=C261216_01_host_lines#rental_host",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2026-12-22T15:20:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/rental-host-spreadsheet?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261216&utm_content=C261216_01_host_lines",
+  "product": "rental_host"
+ },
+ {
+  "id": "C261214_05_deposit",
+  "image": "queue/C261214_05_deposit.jpg",
+  "title": "Landlord deposit tracker spreadsheet: deposits in and out kept apart from rent income",
+  "description": "Landlords: a security deposit you will return is not the same as rent. This Excel rent ledger records deposits received and returned on their own lines, so total income counts rent and late fees only. Fictional example: $7,650.00 income, $950.00 deposit in and out. Record-keeping only, not tax advice.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261214&utm_content=C261214_05_deposit#landlord_ledger",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2026-12-22T16:30:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/landlord-rent-ledger-spreadsheet?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261214&utm_content=C261214_05_deposit",
+  "product": "landlord_ledger"
  }
 ]
