@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T00:21:28+00:00",
+ "built_at": "2026-12-25T01:21:31+00:00",
  "feeds": [
   {
    "board": "Small Business Templates",
@@ -24,8 +24,8 @@
   {
    "board": "Printable Workbooks",
    "feed": "https://paperandledgerco.github.io/pins/feed-printable-workbooks.xml",
-   "released": 1
+   "released": 2
   }
  ],
- "queued_future": 69
+ "queued_future": 68
 }
