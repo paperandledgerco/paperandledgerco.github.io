@@ -1197,5 +1197,16 @@
   "release_at": "2026-12-31T18:50:00Z",
   "orig_link": "https://www.etsy.com/listing/4639795375?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261225&utm_content=C261225_09_offers_value",
   "product": "salary_kit"
+ },
+ {
+  "id": "C261226_01_land_grid",
+  "image": "queue/C261226_01_land_grid.jpg",
+  "title": "Landlord rent tracker spreadsheet: one grid for every unit and every month in Excel",
+  "description": "Rent tracker spreadsheet for small landlords: one grid with rent due, rent collected and the difference for every unit and month, so you are not adding up monthly sheets. Fictional example: July at Birch Duplex shows -$650.00. Excel landlord ledger with maintenance log and Schedule E style summary.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261226&utm_content=C261226_01_land_grid#landlord_ledger",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2026-12-31T20:00:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/landlord-rent-ledger-spreadsheet?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261226&utm_content=C261226_01_land_grid",
+  "product": "landlord_ledger"
  }
 ]
