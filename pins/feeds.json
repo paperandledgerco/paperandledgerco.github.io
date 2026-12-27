@@ -1,10 +1,10 @@
 {
- "built_at": "2026-12-27T23:21:33+00:00",
+ "built_at": "2026-12-27T23:56:02+00:00",
  "feeds": [
   {
    "board": "Small Business Templates",
    "feed": "https://paperandledgerco.github.io/pins/feed-small-business-templates.xml",
-   "released": 22
+   "released": 23
   },
   {
    "board": "Productivity and Organization",
@@ -27,5 +27,5 @@
    "released": 4
   }
  ],
- "queued_future": 56
+ "queued_future": 55
 }
