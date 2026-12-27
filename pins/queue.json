@@ -1219,5 +1219,104 @@
   "release_at": "2026-12-31T21:10:00Z",
   "orig_link": "https://paperandledgerco.gumroad.com/l/caregiver-binder?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261226&utm_content=C261226_09_cg_shift",
   "product": "caregiver_binder"
+ },
+ {
+  "id": "C261227_05_quote_repeat",
+  "image": "queue/C261227_05_quote_repeat.jpg",
+  "title": "Cleaning client schedule spreadsheet: recurring visits, due dates and monthly revenue",
+  "description": "OK, due soon or overdue for each client, plus monthly recurring revenue. Organise your regular cleaning clients: this Excel schedule marks each one OK, due soon or overdue from the last visit and frequency, and totals recurring revenue per month. Fictional example: $3,611.98 a month. Part of a cleaning business quote calculator.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_05_quote_repeat#cleaning_quote",
+  "board": "Small Business Templates",
+  "release_at": "2026-12-31T22:20:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/cleaning-business-quote-calculator?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_05_quote_repeat",
+  "product": "cleaning_quote"
+ },
+ {
+  "id": "C261227_08_host_kept",
+  "image": "queue/C261227_08_host_kept.jpg",
+  "title": "Short-term rental profit dashboard in Excel: occupancy, net profit and payout share kept",
+  "description": "Occupancy beside net profit and the share of payouts you keep. Busy calendar, thin profit? This vacation rental host spreadsheet shows occupancy next to net profit and the share of payouts you kept after cleaning, supplies, fees and other expenses. Fictional example: 46% occupancy, $20,917 net profit, 38% of payouts kept. Excel.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_08_host_kept#rental_host",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2026-12-31T23:30:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/rental-host-spreadsheet?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_08_host_kept",
+  "product": "rental_host"
+ },
+ {
+  "id": "C261227_01_land_totals",
+  "image": "queue/C261227_01_land_totals.jpg",
+  "title": "Rental property income and expense summary spreadsheet: net income per rental in Excel",
+  "description": "Totals laid out on Schedule E style lines for each rental. Small landlord getting ready for tax time? This rent ledger spreadsheet totals income, expenses and net income for each rental property on Schedule E style lines. In the fictional example Cedar Studio shows $7,650.00 income, $1,540.00 expenses, $6,110.00 net. Excel. Record-keeping only, not tax advice.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_01_land_totals#landlord_ledger",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2027-01-01T00:40:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/landlord-rent-ledger-spreadsheet?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_01_land_totals",
+  "product": "landlord_ledger"
+ },
+ {
+  "id": "C261227_04_clean_drive",
+  "image": "queue/C261227_04_clean_drive.jpg",
+  "title": "House cleaner mileage and profit dashboard in Excel: dollar value of miles driven to jobs",
+  "description": "Miles per job turn into a yearly dollar value in the dashboard. House cleaner driving between jobs? This cleaning business spreadsheet logs miles per job, values them and subtracts them from monthly profit, so driving costs are not forgotten. In the fictional example the year adds up to $1,277.08 of mileage value. Excel bookkeeping workbook.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_04_clean_drive#cleaning_bookkeeping",
+  "board": "Small Business Templates",
+  "release_at": "2027-01-01T01:50:00Z",
+  "orig_link": "https://www.etsy.com/listing/4639628906?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_04_clean_drive",
+  "product": "cleaning_bookkeeping"
+ },
+ {
+  "id": "C261227_02_land_dep",
+  "image": "queue/C261227_02_land_dep.jpg",
+  "title": "Security deposit log for landlords in Excel: deposits received and returned, not income",
+  "description": "Deposits in and out get their own lines, not your rental income. Landlords: a security deposit you will return is not the same as rent. This Excel rent ledger records deposits received and returned on their own lines, so total income counts rent and late fees only. Fictional example: $7,650.00 income, $950.00 deposit in and out. Record-keeping only, not tax advice.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_02_land_dep#landlord_ledger",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2027-01-01T13:00:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/landlord-rent-ledger-spreadsheet?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_02_land_dep",
+  "product": "landlord_ledger"
+ },
+ {
+  "id": "C261227_06_bid_margin",
+  "image": "queue/C261227_06_bid_margin.jpg",
+  "title": "Janitorial bid margin calculator in Excel: compare your price with the client budget",
+  "description": "See the margin at your price, then at the budget the client names. Commercial cleaning client wants a lower price? This bid calculator shows your bid and real margin, then the margin you would keep at the client's budget. Fictional example: $2,950.00 at 20.1% vs $2,700.00 at 12.7%. Excel janitorial bid template.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_06_bid_margin#commercial_bid",
+  "board": "Small Business Templates",
+  "release_at": "2027-01-01T14:10:00Z",
+  "orig_link": "https://www.etsy.com/listing/4639787499?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_06_bid_margin",
+  "product": "commercial_bid"
+ },
+ {
+  "id": "C261227_07_travel_split",
+  "image": "queue/C261227_07_travel_split.jpg",
+  "title": "Travel nurse offer comparison spreadsheet: weekly taxable wages, stipends and stipend share",
+  "description": "See taxable wages, stipends and the stipend share for each offer. Travel nurse offer with housing and meal stipends? This contract comparison spreadsheet splits weekly pay into taxable wages and stipends and shows the stipend share for every offer. Fictional example: $1,176.00 taxable, $1,570.00 stipends, 57.2%. Excel. Planning comparison, not tax advice.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_07_travel_split#travel_nurse",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2027-01-01T15:20:00Z",
+  "orig_link": "https://paperandledgerco.gumroad.com/l/travel-nurse-contract-comparison-tracker?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_07_travel_split",
+  "product": "travel_nurse"
+ },
+ {
+  "id": "C261227_09_host_compare",
+  "image": "queue/C261227_09_host_compare.jpg",
+  "title": "Airbnb host spreadsheet: compare net profit and occupancy across your listings",
+  "description": "Occupancy and net profit for each property, side by side. Hosting more than one listing? This rental host spreadsheet compares occupancy and net profit per property for the year, so a fuller calendar that earns less shows up. Fictional example: 41.4% occupancy and $12,339.02 vs 49.9% and $12,178.72. Excel income and expense tracker.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_09_host_compare#rental_host",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2027-01-01T16:30:00Z",
+  "orig_link": "https://www.etsy.com/listing/4639786916?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_09_host_compare",
+  "product": "rental_host"
+ },
+ {
+  "id": "C261227_03_land_units",
+  "image": "queue/C261227_03_land_units.jpg",
+  "title": "Landlord rent due vs collected spreadsheet: see which unit is short each month",
+  "description": "One grid shows collected minus due for every unit and month. Rent tracker spreadsheet for small landlords: one grid with rent due, rent collected and the difference for every unit and month, so you are not adding up monthly sheets. Fictional example: July at Birch Duplex shows -$650.00. Excel landlord ledger with maintenance log and Schedule E style summary.",
+  "link": "https://paperandledgerco.github.io/templates/?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_03_land_units#landlord_ledger",
+  "board": "Budgeting and Financial Organization",
+  "release_at": "2027-01-01T17:40:00Z",
+  "orig_link": "https://www.etsy.com/listing/4639627676?utm_source=pinterest&utm_medium=rss&utm_campaign=cloud_20261227&utm_content=C261227_03_land_units",
+  "product": "landlord_ledger"
  }
 ]
