@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-28T14:21:36+00:00",
+ "built_at": "2026-12-28T15:21:42+00:00",
  "feeds": [
   {
    "board": "Small Business Templates",
@@ -19,7 +19,7 @@
   {
    "board": "Resume and Career Templates",
    "feed": "https://paperandledgerco.github.io/pins/feed-resume-and-career-templates.xml",
-   "released": 14
+   "released": 15
   },
   {
    "board": "Printable Workbooks",
@@ -27,5 +27,5 @@
    "released": 4
   }
  ],
- "queued_future": 59
+ "queued_future": 58
 }
