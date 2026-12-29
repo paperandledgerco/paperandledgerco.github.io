@@ -3,6 +3,7 @@ let n = 0, bad = 0;
 const eq = (got, want, msg) => { n++; if (got !== want) { bad++; console.log('FAIL', msg, '\n  got ', got, '\n  want', want); } };
 const H = 'paperandledgerco.github.io';
 const cases = [
+  ['https://www.tiktok.com/', '', 'tiktok'], ['https://l.instagram.com/', '', 'instagram'], ['https://m.facebook.com/', '', 'facebook'], ['', '?utm_source=tiktok', 'tiktok'], ['https://tiktok.com.evil.io/', '', 'other'],
   ['https://www.google.com/', '', 'google'], ['https://www.google.co.uk/', '', 'google'], ['android-app://com.google.android.googlequicksearchbox/', '', 'google'], ['https://www.google.com.au/', '', 'google'], ['https://google.de/', '', 'google'], ['https://pinterest.evil.io/', '', 'other'],
   ['https://www.bing.com/search?q=x', '', 'bing'], ['https://cn.bing.com/', '', 'bing'], ['https://duckduckgo.com/', '', 'duckduckgo'],
   ['https://www.pinterest.com/pin/1/', '', 'pinterest'], ['https://pinterest.co.uk/', '', 'pinterest'], ['https://pin.it/abc', '', 'pinterest'],

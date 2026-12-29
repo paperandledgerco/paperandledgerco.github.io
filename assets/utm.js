@@ -2,7 +2,7 @@
 // work and stay attributed without JS. With JS, utm_content becomes the visitor's referrer class and any button id
 // that was in utm_content moves to utm_term, so Gumroad Analytics can split site sales by google/bing/pinterest/...
 const KEY = 'pl_ref';
-const CLASSES = ['google', 'bing', 'duckduckgo', 'pinterest', 'youtube', 'direct', 'other'];
+const CLASSES = ['google', 'bing', 'duckduckgo', 'pinterest', 'youtube', 'tiktok', 'instagram', 'facebook', 'direct', 'other'];
 
 export function classify(referrer, search, ownHost) {
   // 1) an explicit utm_source on the landing URL wins (our pins/videos link with utm_source=pinterest|youtube)
@@ -19,6 +19,9 @@ export function classify(referrer, search, ownHost) {
   if (is('duckduckgo.com')) return 'duckduckgo';
   if (tld('pinterest') || is('pin.it')) return 'pinterest';
   if (is('youtube.com') || is('youtu.be')) return 'youtube';
+  if (is('tiktok.com')) return 'tiktok';
+  if (is('instagram.com')) return 'instagram';
+  if (is('facebook.com') || is('fb.com')) return 'facebook';
   return 'other';
 }
 
