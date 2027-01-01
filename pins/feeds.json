@@ -1,5 +1,5 @@
 {
- "built_at": "2027-01-01T13:21:37+00:00",
+ "built_at": "2027-01-01T14:21:49+00:00",
  "feeds": [
   {
    "board": "Small Business Templates",
@@ -19,7 +19,7 @@
   {
    "board": "Resume and Career Templates",
    "feed": "https://paperandledgerco.github.io/pins/feed-resume-and-career-templates.xml",
-   "released": 18
+   "released": 19
   },
   {
    "board": "Printable Workbooks",
@@ -29,8 +29,8 @@
   {
    "board": "Party Games and Game Night",
    "feed": "https://paperandledgerco.github.io/pins/feed-party-games-and-game-night.xml",
-   "released": 5
+   "released": 6
   }
  ],
- "queued_future": 49
+ "queued_future": 47
 }
